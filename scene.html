@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dead Rails - Hunty Horror</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// 1. Scene & Camera
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+scene.fog = new THREE.FogExp2(0x000000, 0.15); // The "Dead Rails" Fog
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// 2. The "Cart" Light (This is your Fuel)
+const light = new THREE.PointLight(0xffaa00, 10, 50);
+light.position.set(0, 2, 0);
+scene.add(light);
+
+// 3. The Ground (The Tracks area)
+const grid = new THREE.GridHelper(200, 50, 0x444444, 0x222222);
+scene.add(grid);
+
+// 4. Movement Logic
+camera.position.z = 5;
+camera.position.y = 2;
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    // Move the camera forward automatically
+    camera.position.z -= 0.05;
+    light.position.z -= 0.05;
+
+    // Simulate flickering fuel
+    light.intensity = 5 + Math.random() * 5;
+
+    renderer.render(scene, camera);
+}
+animate();
+</script>
+
+</body>
+</html>
